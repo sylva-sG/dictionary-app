@@ -11,3 +11,20 @@ const form = document.getElementById('searchForm');
 
     fetchWord(word);
   });
+  function fetchWord(word) {
+    resultDiv.innerHTML = "Loading...";
+    errorDiv.textContent = "";
+
+    fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`)
+      .then(res => {
+        if (!res.ok) {
+          throw new Error("Word not found");
+        }
+        return res.json();
+      })
+      .then(data => displayWord(data[0]))
+      .catch(err => {
+        resultDiv.innerHTML = "";
+        errorDiv.textContent = err.message;
+      });
+  }
