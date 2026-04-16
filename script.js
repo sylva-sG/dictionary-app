@@ -42,5 +42,12 @@ const form = document.getElementById('searchForm');
 
     const audio = data.phonetics.find(p => p.audio)?.audio;
 
-    
+    resultDiv.innerHTML = `
+      <h2>${word}</h2>
+      <p><strong>Pronunciation:</strong> ${phonetic}</p>
+      <p><strong>Definition:</strong> ${definition}</p>
+      <p><strong>Example:</strong> ${example}</p>
+      <p><strong>Synonyms:</strong> ${synonyms}</p>
+      ${audio ? `<audio controls src="${audio}"></audio>` : ""}
+    `;
   }
