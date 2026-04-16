@@ -7,10 +7,13 @@ const form = document.getElementById('searchForm');
     e.preventDefault();
     const word = input.value.trim();
 
-    if (!word) return;
+    if (!word) {
+  errorDiv.textContent = "Please enter a word";
+  resultDiv.innerHTML = "";
+  return;
 
     fetchWord(word);
-  });
+  }});
   function fetchWord(word) {
     resultDiv.innerHTML = "Loading...";
     errorDiv.textContent = "";
