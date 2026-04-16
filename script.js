@@ -31,3 +31,16 @@ const form = document.getElementById('searchForm');
         errorDiv.textContent = err.message;
       });
   }
+  function displayWord(data) {
+    const word = data.word;
+    const phonetic = data.phonetic || "";
+
+    const meaning = data.meanings[0];
+    const definition = meaning.definitions[0].definition;
+    const example = meaning.definitions[0].example || "No example available";
+    const synonyms = meaning.synonyms.slice(0, 5).join(", ") || "None";
+
+    const audio = data.phonetics.find(p => p.audio)?.audio;
+
+    
+  }
