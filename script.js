@@ -11,9 +11,9 @@ const form = document.getElementById('searchForm');
   errorDiv.textContent = "Please enter a word";
   resultDiv.innerHTML = "";
   return;
-
+    }
     fetchWord(word);
-  }});
+  });
   function fetchWord(word) {
     resultDiv.innerHTML = "Loading...";
     errorDiv.textContent = "";
